@@ -60,3 +60,11 @@ Wow does it all in one channel
 4.  get alerts, note we will check once on startup and then again once per hour when the blizzard api data updates
 
 <img width="660" alt="image" src="https://github.com/ff14-advanced-market-search/local-aetheryte/assets/17516896/5de30237-4096-4e82-84b7-49fe2f6feb8c">
+
+## WoW Forever price alerts
+
+1. Use the [WoW Forever price alert generator](https://saddlebagexchange.com/wow-forever/price-alert) to choose a region, auction house, and thresholds. Copy the generated JSON into `forever-alerts.json`.
+2. Set `WOW_FOREVER_WEBHOOK_URL` to your Discord channel's webhook URL and `WOW_DISCORD_CONSENT` to the consent string provided by the Saddlebag Exchange Discord team.
+3. Run `python wow_forever_pricecheck.py forever-alerts.json`.
+
+Keep the script running to check for newly published snapshots every five minutes. It checks the latest available snapshot on startup. The auction-house price is compared strictly above or below each threshold.
